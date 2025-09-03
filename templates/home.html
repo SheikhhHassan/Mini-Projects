@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; }
+        h2 { color: #2c3e50; }
+        form { margin-bottom: 20px; }
+        input, select { padding: 5px; margin: 5px 0; }
+        .result { font-size: 1.2em; color: green; }
+    </style>
+</head>
+<body>
+    <h2>Calculator</h2>
+    <form method="POST">
+        Number1: <input type="number" name="op1" required><br><br>
+
+        Number2: <input type="number" name="op2" required><br><br>
+
+        Operation:
+        <select name="operations" required>
+            {% for o in operations%}
+                <option value="{{o}}">{{o}}</option>
+            {% endfor %}                
+        </select><br><br>
+
+        <input type="submit" value="Answer">
+    </form>
+
+    {% if result1 %}
+        <div class="result">Result: {{  result1  }}</div>
+    {% endif %}        
+</body>
+</html>
